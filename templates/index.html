@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TareaFlow · Gestor de tareas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Tarea<span>Flow</span></h1>
+      <p class="sub">Organiza tu trabajo. Tus tareas se guardan en una base de datos local (SQLite).</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats" aria-label="Estadísticas"></section>
+
+    <section class="card">
+      <h2 id="form-title">Nueva tarea</h2>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id">
+        <div class="grid">
+          <label class="full">Título *
+            <input id="titulo" maxlength="120" placeholder="Ej: Entregar informe de la Actividad 1" required>
+          </label>
+          <label class="full">Descripción
+            <textarea id="descripcion" rows="2" maxlength="500" placeholder="Detalles opcionales"></textarea>
+          </label>
+          <label>Prioridad
+            <select id="prioridad">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </label>
+          <label>Estado
+            <select id="estado">
+              <option value="pendiente" selected>Pendiente</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="completada">Completada</option>
+            </select>
+          </label>
+          <label>Fecha límite
+            <input type="date" id="fecha_limite">
+          </label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submit-btn">Añadir tarea</button>
+          <button type="button" class="btn" id="cancel-btn" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input id="f-q" type="search" placeholder="Buscar tareas…" aria-label="Buscar">
+        <select id="f-estado" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en_progreso">En progreso</option>
+          <option value="completada">Completada</option>
+        </select>
+        <select id="f-prioridad" aria-label="Filtrar por prioridad">
+          <option value="">Todas las prioridades</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+      </div>
+      <ul id="task-list" class="tasks"></ul>
+      <p id="empty" class="empty" hidden>No hay tareas que coincidan. ¡Añade la primera!</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
